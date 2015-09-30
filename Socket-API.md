@@ -50,7 +50,7 @@
     // Канал, в который отправляется сообщение
     channel: {String},
     // Отправляемое сообщение
-    text: {String}
+    message: {String}
   }
 }
 ```
@@ -58,11 +58,7 @@
 ### Command.history
 ```JS
 {
-  type: 'history',
-  data: {
-    // История сообщений
-    history: Message.new_message[]
-  }
+  type: 'history_request'
 }
 ```
 
@@ -70,15 +66,34 @@
 Информация о пользователях
 ```JS
 {
-  type: 'users_info',
+  type: 'users_info_request'
+}
+```
+
+## Message
+Данные сообщения приходят только от сервера клиенту.
+
+### Message.users
+Информация о пользователях
+```JS
+{
+  type: 'users_info_response',
   data: {
     users: [ {User} ]
   }
 }
 ```
 
-## Message
-Данные сообщения приходят только от сервера клиенту.
+### Message.history
+```JS
+{
+  type: 'history_response',
+  data: {
+    // История сообщений
+    history: Message.new_message[]
+  }
+}
+```
 
 ### Message.new_message
 Отправить всем новое сообщение
@@ -87,11 +102,11 @@
   type: 'new_message',
   data: {
     // Timestamp сообщения
-    time: {Number},
+    datetime: {Number},
     // ИД пользователя, отправившего сообщение
     userId: {String}
     // Текст сообщения
-    text: {String},
+    message: {String},
     // Канал сообщения
     channel: {String}
   }
